@@ -1,0 +1,150 @@
+/* ==========================================================================
+   1. CONFIGURACIÓN DE PALETA DE COLORES (MARCA OSOS COFFEE)
+   ========================================================================== */
+:root {
+  --cafe-oscuro: #3D2314;   /* Para textos fuertes y Navbar */
+  --cafe-medio: #704224;    /* Botones principales y precios */
+  --dorado-suave: #D4A373;  /* Botón flotante y llamadas de atención */
+  --crema-claro: #F4EAE1;   /* Líneas sutiles divisorias de menú */
+  --blanco-fondo: #FAF8F5;  /* Fondo general de la web (cálido y limpio) */
+}
+
+/* ==========================================================================
+   2. ESTILOS BASE
+   ========================================================================== */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--blanco-fondo);
+  color: var(--cafe-oscuro);
+  /* Asegura un desplazamiento suave del navegador cuando se usan anclas (#) */
+  scroll-behavior: smooth; 
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   3. NAVBARS (COMPORTAMIENTO PEGAJOSO / STICKY)
+   ========================================================================== */
+/* Navbar principal superior */
+.bg-navbar {
+  background-color: var(--cafe-oscuro) !important;
+  z-index: 1200 !important; /* Capa más alta para que nada pase por encima */
+}
+
+/* Sub-barra de categorías fija por debajo del navbar principal */
+.sticky-categories {
+  position: sticky;
+  top: 56px; /* Ajuste exacto para quedar abajo del navbar de Bootstrap */
+  z-index: 1100;
+}
+
+/* Ocultar barra de scroll en navegadores basados en Webkit (Chrome/Safari) */
+.verify-scroll::-webkit-scrollbar {
+  display: none;
+}
+.verify-scroll {
+  -ms-overflow-style: none;  /* IE y Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Botones de categoría tipo cápsula (Tabs) */
+.btn-category-tab {
+  background-color: transparent;
+  color: var(--cafe-medio);
+  border: 1px solid var(--crema-claro);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-category-tab:hover {
+  background-color: var(--cafe-oscuro);
+  color: white;
+  border-color: var(--cafe-oscuro);
+}
+
+/* ==========================================================================
+   4. TARJETAS HORIZONTALES COMPACTAS (UX DE APP MÓVIL)
+   ========================================================================== */
+.card-product-horizontal {
+  background-color: white;
+  border: none;
+  border-bottom: 1px solid var(--crema-claro); /* Solo una fina línea inferior */
+  padding: 16px 0;
+}
+
+/* Imagen cuadrada compacta al lado derecho */
+.product-img-horizontal {
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: var(--crema-claro);
+}
+
+/* Control para recortar textos largos de descripciones a máximo 2 líneas */
+.text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;  
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   5. COMPONENTES Y BOTONES DE INTERACCIÓN
+   ========================================================================== */
+/* Botón café standard */
+.btn-custom {
+  background-color: var(--cafe-medio);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.btn-custom:hover {
+  background-color: var(--cafe-oscuro);
+  color: white;
+}
+
+/* Botón dorado destacado */
+.btn-accent {
+  background-color: var(--dorado-suave);
+  color: var(--cafe-oscuro);
+  font-weight: 600;
+  border: none;
+}
+.btn-accent:hover {
+  background-color: #c69362;
+  color: white;
+}
+
+/* Botón flotante */
+.btn-cart-floating {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1150;
+  padding: 12px 20px;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Fix definitivo para evitar modal transparente */
+.modal-content {
+  background-color: white !important;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.modal-header {
+  background-color: var(--cafe-oscuro) !important;
+  color: white !important;
+  border-bottom: none;
+}
